@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Alpha Protocol - Complete Male Training System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --neon-orange: #ff6b35;
+            --neon-blue: #00d9ff;
+            --dark-bg: #0a0a0f;
+            --card-bg: #151520;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --accent-gold: #ffd700;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 217, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+            animation: bgPulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes bgPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        /* Header */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 107, 53, 0.03) 10px,
+                rgba(255, 107, 53, 0.03) 20px
+            );
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .hero-content {
+            z-index: 1;
+            max-width: 900px;
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--neon-orange), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(0, 217, 255, 0.5)); }
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+            padding: 1rem 2rem;
+            display: inline-block;
+            margin-top: 2rem;
+            animation: borderPulse 2s infinite;
+        }
+        
+        @keyframes borderPulse {
+            0%, 100% { border-color: var(--accent-gold); box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+            50% { border-color: var(--neon-orange); box-shadow: 0 0 20px rgba(255, 107, 53, 0.5); }
+        }
+        
+        /* Navigation */
+        .nav-container {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.3);
+        }
+        
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .nav-btn {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 0.8rem;
+            text-align: center;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+        
+        .nav-btn:hover {
+            border-color: var(--neon-orange);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.3);
+        }
+        
+        /* Section Styles */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-orange), var(--neon-blue));
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        /* Day Cards */
+        .day-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-orange), var(--neon-blue));
+        }
+        
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .day-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--neon-orange);
+        }
+        
+        .day-badge {
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--neon-orange);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid var(--neon-orange);
+        }
+        
+        .day-badge.rest {
+            background: rgba(0, 217, 255, 0.2);
+            color: var(--neon-blue);
+            border-color: var(--neon-blue);
+        }
+        
+        /* Exercise Grid */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .exercise-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+        
+        .exercise-card:hover {
+            border-color: var(--neon-orange);
+            transform: scale(1.02);
+        }
+        
+        .exercise-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--neon-orange);
+        }
+        
+        .exercise-content {
+            padding: 1.5rem;
+        }
+        
+        .exercise-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--neon-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .exercise-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: var(--neon-orange);
+            font-weight: 700;
+        }
+        
+        .exercise-notes {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .warning-box {
+            background: rgba(255, 0, 0, 0.1);
+            border-left: 4px solid #ff3333;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.9rem;
+        }
+        
+        .tip-box {
+            background: rgba(0, 217, 255, 0.1);
+            border-left: 4px solid var(--neon-blue);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.9rem;
+        }
+        
+        /* Cardio Section Special */
+        .cardio-section {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(0, 217, 255, 0.1));
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+        
+        .cardio-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-orange);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .cardio-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .spec-item {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .spec-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .spec-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-blue);
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Diet Section */
+        .diet-window {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 107, 53, 0.1));
+            border: 2px solid var(--accent-gold);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .diet-window h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .time-highlight {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--neon-orange);
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+        
+        .meal-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--neon-orange);
+            transition: all 0.3s;
+        }
+        
+        .meal-card:hover {
+            transform: translateX(10px);
+            border-left-width: 10px;
+        }
+        
+        .meal-time {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .meal-options {
+            list-style: none;
+        }
+        
+        .meal-options li {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            position: relative;
+            padding-left: 2.5rem;
+            transition: all 0.3s;
+        }
+        
+        .meal-options li::before {
+            content: '⚡';
+            position: absolute;
+            left: 1rem;
+            color: var(--neon-orange);
+        }
+        
+        .meal-options li:hover {
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateX(5px);
+        }
+        
+        /* Supplements Grid */
+        .supp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .supp-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .supp-card:hover {
+            border-color: var(--neon-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.2);
+        }
+        
+        .supp-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .supp-name {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Rules Section */
+        .rules-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .rule-card {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(255, 107, 53, 0.1));
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .rule-card::before {
+            content: '★';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 6rem;
+            opacity: 0.1;
+            color: var(--neon-orange);
+        }
+        
+        .rule-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: var(--neon-orange);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+        
+        .rule-content {
+            position: relative;
+            z-index: 1;
+            margin-top: 2rem;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.3);
+        }
+        
+        .footer-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--neon-orange);
+            margin-bottom: 1rem;
+        }
+        
+        .hack-pain {
+            font-size: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            animation: glitch 2s infinite;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { text-shadow: 2px 0 var(--neon-orange), -2px 0 var(--neon-blue); }
+            25% { text-shadow: -2px 0 var(--neon-orange), 2px 0 var(--neon-blue); }
+            50% { text-shadow: 2px 0 var(--neon-blue), -2px 0 var(--neon-orange); }
+            75% { text-shadow: -2px 0 var(--neon-blue), 2px 0 var(--neon-orange); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .day-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-container { display: none; }
+            .bg-animation { display: none; }
+            body { background: white; color: black; }
+            .day-card { break-inside: avoid; page-break-inside: avoid; }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-orange);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>The Alpha Protocol</h1>
+            <p class="subtitle">Complete Male Transformation System</p>
+            <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                A comprehensive 6-day training split designed for maximum muscle hypertrophy, 
+                strength gains, and metabolic conditioning. This isn't just a workout—it's a lifestyle revolution.
+            </p>
+            <div class="tagline">Hack The Pain</div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav-grid">
+            <a href="#monday" class="nav-btn">Monday</a>
+            <a href="#tuesday" class="nav-btn">Tuesday</a>
+            <a href="#wednesday" class="nav-btn">Wednesday</a>
+            <a href="#thursday" class="nav-btn">Thursday</a>
+            <a href="#friday" class="nav-btn">Friday</a>
+            <a href="#saturday" class="nav-btn">Saturday</a>
+            <a href="#diet" class="nav-btn">Diet</a>
+            <a href="#supplements" class="nav-btn">Supps</a>
+        </div>
+    </nav>
+    
+    <!-- Monday - Cardio -->
+    <section id="monday">
+        <div class="day-card">
+            <div class="day-header">
+                <h2 class="day-title">Monday</h2>
+                <span class="day-badge">Cardio & Conditioning</span>
+            </div>
+            
+            <div class="cardio-section">
+                <div class="cardio-title">🔥 Inferno Incline Walk</div>
+                <p style="margin-bottom: 1rem; color: var(--text-secondary);">
+                    High-intensity steady state cardio designed to maximize fat oxidation while preserving muscle mass.
+                    This is where mental toughness is forged.
+                </p>
+                
+                <div class="cardio-specs">
+                    <div class="spec-item">
+                        <div class="spec-label">Incline</div>
+                        <div class="spec-value">15%</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Pace</div>
+                        <div class="spec-value">2.8</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Duration</div>
+                        <div class="spec-value">40min</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Break</div>
+                        <div class="spec-value">1min/10min</div>
+                    </div>
+                </div>
+                
+                <div class="tip-box" style="margin-top: 1.5rem;">
+                    <strong>Protocol:</strong> Take 1 minute break every 10 minutes completed. Stay mentally locked in. 
+                    This is not just cardio—this is character building.
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; text-align: center;">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.pbfingers.com/16287f270ebce2f9e1072fe94407243f1ab5133f.png" 
+                     alt="Treadmill Incline Workout" 
+                     style="max-width: 100%; border-radius: 15px; border: 2px solid var(--neon-orange);">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tuesday - Chest & Triceps -->
+    <section id="tuesday">
+        <div class="day-card">
+            <div class="day-header">
+                <h2 class="day-title">Tuesday</h2>
+                <span class="day-badge">Chest & Triceps</span>
+            </div>
+            
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem;">
+                <strong>Warm-up:</strong> 10 minutes treadmill walking at steady pace + dynamic stretching
+            </p>
+            
+            <div class="exercise-grid">
+                <!-- Exercise 1 -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/builtwithscience.com/6c6b9f258b75fcfd52495659591b201ab9d499a7.jpg" 
+                         alt="Dumbbell Press Form" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Dumbbell Press</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">6 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">45° Elbows</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Keep elbows tucked at 45° angle to minimize shoulder impingement. 
+                            Pyramid scheme: Light → Working weight → Heavy → Down pyramid → 20 rep burnout.
+                        </p>
+                        <div class="tip-box">
+                            <strong>Form Tip:</strong> Watch Mike Thurston on YouTube for perfect technique demonstration.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Exercise 2 -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.hevyapp.com/1421a59924e471eb549674913152f0ecf9458499.jpg" 
+                         alt="Tricep Pushdown" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Tricep Pushdown</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">3-6 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Rope/Bar</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Elbows tucked in tight to minimize injury. Use rope attachment or triangular bar. 
+                            Moderate weight, controlled tempo.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Exercise 3 -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/weighttraining.guide/61da806d77145618c25628dbde564753fb71f93a.png" 
+                         alt="Incline Barbell Bench" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Incline Barbell Bench</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">6 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Moderate</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Elbows tucked at 45° angle. Focus on upper chest development. 
+                            Control the eccentric phase for maximum time under tension.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Exercise 4 -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/training.fit/7a88c22e02a4f0a9d18c46be858f3daf683f4519.png" 
+                         alt="Close Grip Bench" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Close Grip Bench (EZ Bar)</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">3 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Triceps</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Hands shoulder-width apart on EZ bar. Focus on tricep contraction. 
+                            Keep elbows close to body throughout movement.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Exercise 5 -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.mos.cms.futurecdn.net/8b514e98d4eb732b01bf1cca50506a9e3f27dbaa.jpg" 
+                         alt="Decline Bench Press" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Decline Bench Press</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">3 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Bar/DB</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Targets lower chest fibers. Use moderate weight with strict form. 
+                            Barbell or dumbbell based on equipment availability.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tuesday Cardio -->
+            <div class="cardio-section" style="margin-top: 2rem;">
+                <div class="cardio-title">⚡ Post-Workout Cardio</div>
+                <div class="cardio-specs">
+                    <div class="spec-item">
+                        <div class="spec-label">Incline</div>
+                        <div class="spec-value">15%</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Pace</div>
+                        <div class="spec-value">2.8</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Duration</div>
+                        <div class="spec-value">10-20min</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Wednesday - Rest -->
+    <section id="wednesday">
+        <div class="day-card" style="text-align: center; padding: 4rem 2rem;">
+            <div class="day-header" style="justify-content: center;">
+                <h2 class="day-title">Wednesday</h2>
+                <span class="day-badge rest">Recovery & Growth</span>
+            </div>
+            <div style="font-size: 4rem; margin: 2rem 0;">🧘‍♂️</div>
+            <p style="font-size: 1.3rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                Active recovery day. Focus on mobility work, stretching, and mental preparation. 
+                Growth happens during rest—respect the process.
+            </p>
+            <div style="margin-top: 2rem; color: var(--neon-blue); font-family: 'Orbitron', sans-serif;">
+                "The iron never lies, but sometimes it asks you to step back."
+            </div>
+        </div>
+    </section>
+    
+    <!-- Thursday - Back & Biceps -->
+    <section id="thursday">
+        <div class="day-card">
+            <div class="day-header">
+                <h2 class="day-title">Thursday</h2>
+                <span class="day-badge">Back & Biceps</span>
+            </div>
+            
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem;">
+                <strong>Warm-up:</strong> 10 minutes treadmill + Dead hangs for lat stretching
+            </p>
+            
+            <div style="margin-bottom: 2rem; text-align: center;">
+                <img src="https://kimi-web-img.moonshot.cn/img/liftmanual.com/d848ddb15f2aabaa7aa89e2cbe5ff9f15275aec9.jpg" 
+                     alt="Dead Hang Stretch" 
+                     style="max-width: 400px; border-radius: 15px; border: 2px solid var(--neon-blue);">
+                <p style="margin-top: 0.5rem; color: var(--text-secondary);">Dead Hang Lat Stretch</p>
+            </div>
+            
+            <div class="exercise-grid">
+                <!-- Deadlifts -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.journalmenu.com/d8a8f02279f0f0b6ad3bd6e5fa6e57a5e95c54c5.jpg" 
+                         alt="Deadlift Form" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Deadlifts</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">6 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Pyramid</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Sumo, Bulgarian, or Conventional—find your style. 
+                            Pyramid: Warm-up → Moderate → Heavy → Down pyramid → 20 rep burnout.
+                        </p>
+                        <div class="warning-box">
+                            <strong>⚠️ CRITICAL:</strong> Watch YouTube for correct form or your lower back will be compromised. 
+                            This is non-negotiable.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- EZ Bar Curls -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/anabolicaliens.com/5e27c444fdac938ae0c82cbdca5854b5bac49d75.png" 
+                         alt="EZ Bar Curls 21s" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">EZ Bar Curls + 21s</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">6 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">21s Method</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Sets 1-3: Standard curls. Sets 4-6: 21s technique (7 bottom half, 7 top half, 7 full reps). 
+                            Must be done standing.
+                        </p>
+                        <div class="tip-box">
+                            <strong>21s Protocol:</strong> Very moderate weight—this gets intense fast.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lat Pulldown -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/training.fit/f88a3d2a19086fa186b343948f256eb6ca8f8c36.png" 
+                         alt="Lat Pulldown" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Lat Pulldown</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">4 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Wide Grip</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Control the weight. Squeeze lats at bottom of movement. 
+                            Increase weight gradually each set.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Bicep Cable Curls -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/gym-mikolo.com/f1d97923a11b039ca7fa0be300babe7c2083cfcb.jpg" 
+                         alt="Bicep Cable Curl" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Bicep Cable Curls</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">4 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Handle/Bar</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Constant tension throughout movement. Use handle or straight bar attachment. 
+                            No swinging—strict form only.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Bent Over Rows -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.soletreadmills.com/35916a7b93458b80b76b5757fc82480d030d6f4d.png" 
+                         alt="Bent Over Row" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Bent Over Barbell Rows</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">6 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Pyramid</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Flat back, pull to lower chest/upper abs. 
+                            Pyramid up in weight, then back down.
+                        </p>
+                        <div class="warning-box">
+                            <strong>⚠️ WARNING:</strong> Form is everything. Hinge at hips, keep core tight. 
+                            Watch YouTube tutorials before attempting.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Thursday Cardio -->
+            <div class="cardio-section" style="margin-top: 2rem;">
+                <div class="cardio-title">⚡ Post-Workout Cardio</div>
+                <div class="cardio-specs">
+                    <div class="spec-item">
+                        <div class="spec-label">Incline</div>
+                        <div class="spec-value">15%</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Pace</div>
+                        <div class="spec-value">2.8</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Duration</div>
+                        <div class="spec-value">10-20min</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Friday - Rest -->
+    <section id="friday">
+        <div class="day-card" style="text-align: center; padding: 4rem 2rem;">
+            <div class="day-header" style="justify-content: center;">
+                <h2 class="day-title">Friday</h2>
+                <span class="day-badge rest">Active Recovery</span>
+            </div>
+            <div style="font-size: 4rem; margin: 2rem 0;">💤</div>
+            <p style="font-size: 1.3rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                Prepare for the war tomorrow. Leg day is coming—hydrate, eat well, and mentally prepare. 
+                Saturday is the hardest day of the week.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Saturday - Legs & Shoulders -->
+    <section id="saturday">
+        <div class="day-card">
+            <div class="day-header">
+                <h2 class="day-title">Saturday</h2>
+                <span class="day-badge" style="background: rgba(255, 0, 0, 0.2); color: #ff3333; border-color: #ff3333;">Legs & Shoulders</span>
+            </div>
+            
+            <div class="warning-box" style="margin-bottom: 2rem; background: rgba(255, 215, 0, 0.1); border-color: var(--accent-gold); color: var(--accent-gold);">
+                <strong>⚠️ IMPORTANT:</strong> Leg day is the longest workout. Studies show training legs boosts testosterone, 
+                accelerating muscle growth throughout the entire body. Do not skip.
+            </div>
+            
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem;">
+                <strong>Warm-up:</strong> 10 minutes treadmill + Comprehensive leg stretching (watch YouTube for proper techniques)
+            </p>
+            
+            <div class="exercise-grid">
+                <!-- Squats -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/stronglifts.com/8d4f552cb1c71ea045e23507bd732b7bb3a34d88.jpg" 
+                         alt="Barbell Squat Form" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Barbell Squats</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">6 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Pyramid</span>
+                        </div>
+                        <p class="exercise-notes">
+                            The king of all exercises. Break parallel. 
+                            Pyramid: Empty bar → Moderate → Heavy → Working weight → Down → 20 rep burnout.
+                        </p>
+                        <div class="warning-box">
+                            <strong>⚠️ BEGINNER ALERT:</strong> This is difficult for beginners. Watch YouTube tutorials extensively. 
+                            Form is paramount—knees out, chest up, break parallel.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Shoulder Press -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/liftmanual.com/52c2c09687b1c9dcf8cd670aeff2362ad2484f7c.jpg" 
+                         alt="Shoulder Press" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Shoulder Press</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">6 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">DB/Bar</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Seated or standing. Full range of motion—bring dumbbells to shoulder level. 
+                            Same pyramid scheme as squats.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Leg Press -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/simplygym.co.uk/ded8e0a527f16aa919e5701cffd6b917c14103dd.png" 
+                         alt="Leg Press Foot Placement" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Leg Press</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">6 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Foot Variation</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Foot placement changes muscle emphasis. High/wide for glutes/hamstrings, 
+                            low for quads. Don't lock knees at top.
+                        </p>
+                        <div class="tip-box">
+                            <strong>Foot Positioning:</strong> High and wide targets posterior chain. Low targets quads.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lateral Raises -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/liftmanual.com/7ce324c9f1676c569e5bf999b7df303f310855da.jpg" 
+                         alt="Lateral Raise" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Shoulder Raises (3 Variations)</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">9 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Light</span>
+                        </div>
+                        <p class="exercise-notes">
+                            3 sets each: Side lateral raises, Front delt raises, Rear delt raises. 
+                            Stay light (4-6kg)—form over weight.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Rear Delt -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/fitnessprogramer.com/882ffc17261365361efdbb0300ede17065bdadc3.gif" 
+                         alt="Rear Delt Fly" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Rear Delt Focus</h3>
+                        <div class="exercise-content" style="padding-top: 0.5rem;">
+                            <p class="exercise-notes">
+                                Critical for shoulder health and posture. Use cables or dumbbells. 
+                                Light weight, squeeze at peak contraction.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hamstring Curls -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/thefitnessmaverick.com/3a49272aed42d310ef6e2aef739709eb43c0c6f7.jpg" 
+                         alt="Hamstring Curl" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Hamstring Curls</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">6 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Seated</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Don't neglect hamstrings. Full contraction at top, control the negative. 
+                            Pyramid scheme applies.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Shrugs -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/dumbbellsdirect.com/25199e760c9d93e81fbc5d178abf950f4af3c80f.jpg" 
+                         alt="Barbell vs Dumbbell Shrugs" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Heavy Shrugs</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">4 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Heavy</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Barbell or dumbbell. Invest in lifting straps for heavy weight. 
+                            Hold contraction at top for 1 second.
+                        </p>
+                        <div class="tip-box">
+                            <strong>Gear Tip:</strong> Lifting straps help maintain grip on heavy shrugs when traps can handle more than hands.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calf Raises -->
+                <div class="exercise-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/weighttraining.guide/158280b9794201638d2c7c0eb18abb377220989b.png" 
+                         alt="Standing Calf Raise" class="exercise-image">
+                    <div class="exercise-content">
+                        <h3 class="exercise-name">Calf Presses</h3>
+                        <div class="exercise-stats">
+                            <span class="stat">4 Sets</span>
+                            <span class="stat">12 Reps</span>
+                            <span class="stat">Moderate</span>
+                        </div>
+                        <p class="exercise-notes">
+                            Full stretch at bottom, peak contraction at top. Don't bounce. 
+                            Calves need volume and consistency.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sunday - Rest -->
+    <section id="sunday">
+        <div class="day-card" style="text-align: center; padding: 4rem 2rem;">
+            <div class="day-header" style="justify-content: center;">
+                <h2 class="day-title">Sunday</h2>
+                <span class="day-badge rest">Rest & Repeat</span>
+            </div>
+            <div style="font-size: 4rem; margin: 2rem 0;">🔄</div>
+            <p style="font-size: 1.3rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                Complete rest. Meal prep for the week ahead. The cycle begins again tomorrow. 
+                Consistency is the key to transformation.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Diet Section -->
+    <section id="diet">
+        <h2 class="section-title">Nutrition Protocol</h2>
+        
+        <div class="diet-window">
+            <h3>🕐 Intermittent Fasting Window</h3>
+            <div class="time-highlight">12:00 PM - 9:00 PM</div>
+            <p style="margin-top: 1rem; color: var(--text-secondary);">
+                Fast outside these hours. Water and green tea allowed. Adjust based on work schedule, 
+                but never skip breakfast (first meal).
+            </p>
+        </div>
+        
+        <div class="meal-card">
+            <div class="meal-time">🌅 Breakfast (12:00 PM - 3:00 PM)</div>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Pick ONE option:</p>
+            <ul class="meal-options">
+                <li><strong>Option 1:</strong> Quaker Oats Golden Syrup (1 sachet) + preferred milk (oat milk) + 5 dates + berries/strawberries + optional vanilla protein scoop</li>
+                <li><strong>Option 2:</strong> Weetabix Protein (2 biscuits) + preferred milk + 6 dates + sour/sweet apples + optional vanilla protein scoop</li>
+                <li><strong>Option 3:</strong> 1-2 fried eggs + 2 turkey rashers + 1 sausage + 1 toast + glass of oat milk + protein shake if needed</li>
+            </ul>
+        </div>
+        
+        <div class="meal-card">
+            <div class="meal-time">🍽️ First Meal (3:00 PM - 6:00 PM)</div>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Pick ONE option + Protein Shake:</p>
+            <ul class="meal-options">
+                <li><strong>Option 1:</strong> 1/2 chicken breast + thigh pieces (skin on optional) + 2.5 potatoes (any style, stuffed with cheese) + protein shake</li>
+                <li><strong>Option 2:</strong> 6-10 prawns + handful of spinach + handful of egg fried rice (sweet corn & onions) + 2 potatoes (sweet or normal) + protein shake</li>
+                <li><strong>Option 3:</strong> 2 salmon fillets + 5 roasted potatoes + preferred vegetables + protein shake</li>
+                <li><strong>Option 4:</strong> 1/2 can tuna mixed with mayo, red peppers, red onions, sweet corn + tuna sandwiches + roasted potatoes + protein shake</li>
+            </ul>
+        </div>
+        
+        <div class="meal-card">
+            <div class="meal-time">🍽️ Second Meal (3:00 PM - 6:00 PM)</div>
+            <p style="color: var(--neon-orange); margin-bottom: 1rem; font-weight: 700;">
+                *For weight gain only. If not bulking, skip to Third Meal.*
+            </p>
+            <ul class="meal-options">
+                <li><strong>Option 1:</strong> 1 can tuna + 1 large jacket potato (cheese, onions, sauces) + chocolate oat milk + protein shake</li>
+                <li><strong>Option 2:</strong> 1 grilled whole mackerel (deboned, mixed with onions & chilli) + 2 handfuls rice + high-protein chocolate yoghurt + protein shake</li>
+                <li><strong>Option 3:</strong> 1/2 grilled chicken (shredded & fried) + 3 handfuls rice + sweet corn + chilli/onions + vegetables + protein shake</li>
+                <li><strong>Option 4:</strong> 4 lamb chops + 2 handfuls spicy/egg fried rice + 3 roasted potatoes + vegetables + protein shake</li>
+            </ul>
+        </div>
+        
+        <div class="meal-card" style="border-left-color: var(--accent-gold);">
+            <div class="meal-time" style="color: var(--accent-gold);">⭐ Third Meal (6:00 PM - 8:00 PM) - THE IMPORTANT MEAL</div>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Pick ONE option + Protein Shake:</p>
+            <ul class="meal-options">
+                <li><strong>Option 1:</strong> 1 chicken steak (full breast) burger + 4 roasted potatoes + preferred vegetables + protein shake</li>
+                <li><strong>Option 2:</strong> 2 fried eggs + 2 protein sausages + handful of sweet potato fries + chocolate oat milk + protein shake</li>
+                <li><strong>Option 3:</strong> <em>Mother's Special Dish</em> — Don't forget to enjoy your mother's food while on diet. Family connection matters.</li>
+                <li><strong>Option 4:</strong> 1 steak (preferred cut) + handful of spicy/egg fried rice + roasted potatoes + preferred vegetables + protein shake</li>
+            </ul>
+        </div>
+        
+        <div class="meal-card" style="background: rgba(255, 0, 0, 0.05); border-left-color: #ff3333;">
+            <div class="meal-time" style="color: #ff3333;">🚫 Snacks (Nothing past 9:00 PM)</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div style="background: rgba(0,0,0,0.3); padding: 0.8rem; border-radius: 8px;">🥥 Coconut water</div>
+                <div style="background: rgba(0,0,0,0.3); padding: 0.8rem; border-radius: 8px;">🥛 Protein yoghurts</div>
+                <div style="background: rgba(0,0,0,0.3); padding: 0.8rem; border-radius: 8px;">🍫 Breakfast protein bars</div>
+                <div style="background: rgba(0,0,0,0.3); padding: 0.8rem; border-radius: 8px;">🌴 10 Dates</div>
+                <div style="background: rgba(0,0,0,0.3); padding: 0.8rem; border-radius: 8px;">🍫 1/2 chocolate bar (Cadbury)</div>
+                <div style="background: rgba(0,0,0,0.3); padding: 0.8rem; border-radius: 8px; color: #ff3333;">❌ No fizzy drinks</div>
+                <div style="background: rgba(0,0,0,0.3); padding: 0.8rem; border-radius: 8px;">🥛 Chocolate oat milk</div>
+                <div style="background: rgba(0,0,0,0.3); padding: 0.8rem; border-radius: 8px;">🥔 2 packets Sunbites crisps</div>
+                <div style="background: rgba(0,0,0,0.3); padding: 0.8rem; border-radius: 8px;">🥜 Chocolate coated nuts (moderation)</div>
+                <div style="background: rgba(0,0,0,0.3); padding: 0.8rem; border-radius: 8px;">🧀 Cheese on crackers</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Supplements -->
+    <section id="supplements">
+        <h2 class="section-title">Supplement Stack</h2>
+        
+        <div class="supp-grid">
+            <div class="supp-card">
+                <div class="supp-icon">💊</div>
+                <div class="supp-name">Multivitamins</div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    Daily micronutrient insurance. Fill gaps in whole food nutrition.
+                </p>
+            </div>
+            
+            <div class="supp-card">
+                <div class="supp-icon">🥤</div>
+                <div class="supp-name">Protein Shakes</div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    Post-workout and between meals. Aim for 1g per lb of bodyweight daily.
+                </p>
+            </div>
+            
+            <div class="supp-card" style="border-color: #ff3333;">
+                <div class="supp-icon">⚡</div>
+                <div class="supp-name" style="color: #ff3333;">Pre-Workout</div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    <strong>Optional:</strong> Only 30 mins before workout if necessary. 
+                    <span style="color: #ff3333;">Not recommended for beginners.</span>
+                </p>
+            </div>
+            
+            <div class="supp-card">
+                <div class="supp-icon">⚗️</div>
+                <div class="supp-name">Creatine</div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    Read label for dosing. Requires cycling. Proven strength and size builder.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Rules & Motivation -->
+    <section id="rules">
+        <h2 class="section-title">Non-Negotiables</h2>
+        
+        <div class="rules-container">
+            <div class="rule-card">
+                <div class="rule-number">01</div>
+                <div class="rule-content">
+                    <h3 style="color: var(--neon-orange); font-family: 'Orbitron', sans-serif; margin-bottom: 0.5rem;">Rest Between Sets</h3>
+                    <p>30 seconds maximum between sets. Keep intensity high. This isn't social hour—it's training.</p>
+                </div>
+            </div>
+            
+            <div class="rule-card">
+                <div class="rule-number">02</div>
+                <div class="rule-content">
+                    <h3 style="color: var(--neon-orange); font-family: 'Orbitron', sans-serif; margin-bottom: 0.5rem;">Hydration Protocol</h3>
+                    <p>Water throughout the day. Green tea during fasting window. Stay hydrated for optimal performance.</p>
+                </div>
+            </div>
+            
+            <div class="rule-card">
+                <div class="rule-number">03</div>
+                <div class="rule-content">
+                    <h3 style="color: var(--neon-orange); font-family: 'Orbitron', sans-serif; margin-bottom: 0.5rem;">Form First</h3>
+                    <p>Watch YouTube tutorials (Mike Thurston recommended) for every exercise. Ego lifting causes injury.</p>
+                </div>
+            </div>
+            
+            <div class="rule-card">
+                <div class="rule-number">04</div>
+                <div class="rule-content">
+                    <h3 style="color: var(--neon-orange); font-family: 'Orbitron', sans-serif; margin-bottom: 0.5rem;">Progressive Overload</h3>
+                    <p>Add weight when you can complete all sets with perfect form. Track your lifts. Beat the logbook.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 4rem; text-align: center; padding: 3rem; background: linear-gradient(135deg, rgba(255,107,53,0.1), rgba(0,217,255,0.1)); border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+            <h3 style="font-family: 'Orbitron', sans-serif; color: var(--accent-gold); font-size: 1.5rem; margin-bottom: 1rem;">Your Notes</h3>
+            <div style="min-height: 150px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px dashed rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: var(--text-secondary);">
+                [Space for personal notes, weight tracking, and progress photos]
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-text">The Alpha Protocol</div>
+        <div class="hack-pain">HACK THE PAIN</div>
+        <p style="margin-top: 2rem; color: var(--text-secondary); font-size: 0.9rem;">
+            Consistency beats intensity. Show up every day. Trust the process.<br>
+            <span style="color: var(--neon-orange);">Sunday Rest → Monday Repeat</span>
+        </p>
+    </footer>
+    
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add scroll effect to nav
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav-container');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(10, 10, 15, 0.98)';
+                nav.style.boxShadow = '0 5px 30px rgba(0,0,0,0.5)';
+            } else {
+                nav.style.background = 'rgba(10, 10, 15, 0.95)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+        
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards
+        document.querySelectorAll('.day-card, .exercise-card, .meal-card').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
